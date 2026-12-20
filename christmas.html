@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merry Christmas · litmus</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(ellipse at 50% 120%,#123524 0%,#071a12 55%,#030b08 100%);overflow:hidden;height:100vh;font-family:Georgia,serif}
+canvas{position:fixed;inset:0}
+h1{position:fixed;top:6vh;width:100%;text-align:center;color:#f5e6c8;font-size:clamp(28px,5vw,54px);letter-spacing:4px;text-shadow:0 0 24px rgba(255,200,80,.55);z-index:2}
+p{position:fixed;top:calc(6vh + 64px);width:100%;text-align:center;color:#a8c8b0;letter-spacing:6px;font-size:14px;z-index:2}
+</style></head><body>
+<h1>Merry Christmas</h1><p>· litmus ·</p>
+<canvas id="c"></canvas>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+let W,H;function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+// snow
+const snow=Array.from({length:220},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2.4+.6,s:Math.random()*.0012+.0004,d:Math.random()*6.28}));
+// tree lights: points inside triangle layers
+const lights=[];
+for(let layer=0;layer<5;layer++){
+  const topY=.30+layer*.105, botY=topY+.16, half=.035+layer*.032;
+  for(let i=0;i<26;i++){
+    const t=Math.random(), yy=topY+(botY-topY)*t, hw=half*(0.25+0.75*t);
+    lights.push({x:.5+(Math.random()*2-1)*hw,y:yy,ph:Math.random()*6.28,
+      c:['#ff5a5a','#ffd95a','#5ab0ff','#7dff8a','#ff8ae2'][i%5]});
+  }
+}
+function drawTree(){
+  const cx=W/2, base=H*.92;
+  // trunk
+  x.fillStyle='#5a3a22';x.fillRect(cx-W*.012,H*.84,W*.024,H*.08);
+  for(let layer=4;layer>=0;layer--){
+    const topY=H*(.28+layer*.105), botY=H*(.28+layer*.105+.17), half=W*(.045+layer*.038);
+    const g=x.createLinearGradient(cx-half,0,cx+half,0);
+    g.addColorStop(0,'#0d3d24');g.addColorStop(.5,'#1d7a45');g.addColorStop(1,'#0d3d24');
+    x.fillStyle=g;x.beginPath();
+    x.moveTo(cx,topY);x.lineTo(cx+half,botY);
+    for(let i=1;i<=6;i++){const px=cx+half-2*half*i/6;x.lineTo(px,botY-Math.abs(Math.sin(i*2.4))*H*.012)}
+    x.lineTo(cx-half,botY);x.closePath();x.fill();
+  }
+  // star
+  const sx=cx,sy=H*.255,R=H*.032,r=R*.42,t=Date.now()/600;
+  x.save();x.translate(sx,sy);x.rotate(Math.sin(t)*.08);
+  x.shadowColor='#ffd95a';x.shadowBlur=30;x.fillStyle='#ffe98a';x.beginPath();
+  for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rad=i%2?r:R;x.lineTo(Math.cos(a)*rad,Math.sin(a)*rad)}
+  x.closePath();x.fill();x.restore();
+  // ground snow
+  x.fillStyle='rgba(240,248,255,.92)';x.beginPath();x.ellipse(cx,base+H*.03,W*.34,H*.045,0,0,6.29);x.fill();
+}
+function frame(){
+  x.clearRect(0,0,W,H);drawTree();
+  const t=Date.now()/500;
+  for(const L of lights){
+    const a=.35+.65*Math.abs(Math.sin(t+L.ph));
+    x.save();x.globalAlpha=a;x.shadowColor=L.c;x.shadowBlur=14;x.fillStyle=L.c;
+    x.beginPath();x.arc(L.x*W,L.y*H,3.2,0,6.29);x.fill();x.restore();
+  }
+  x.fillStyle='rgba(255,255,255,.9)';
+  for(const s of snow){
+    s.y+=s.s;s.x+=Math.sin(t+s.d)*.0003;
+    if(s.y>1){s.y=-.01;s.x=Math.random()}
+    x.beginPath();x.arc(s.x*W,s.y*H,s.r,0,6.29);x.fill();
+  }
+  requestAnimationFrame(frame);
+}
+frame();
+</script></body></html>
