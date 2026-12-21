@@ -1,5 +1,5 @@
 FROM nginx:alpine
 RUN apk add --no-cache git && git clone --depth 1 https://github.com/1j01/98 /tmp/win98 && cp -r /tmp/win98/. /usr/share/nginx/html/ && rm -rf /usr/share/nginx/html/.git /tmp/win98 && apk del git && mv /usr/share/nginx/html/index.html /usr/share/nginx/html/win98.html
 COPY home.html /usr/share/nginx/html/index.html
-COPY christmas.html /usr/share/nginx/html/christmas.html
+COPY christmas /usr/share/nginx/html/christmas
 EXPOSE 80
