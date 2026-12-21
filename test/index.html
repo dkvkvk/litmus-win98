@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f17" />
+
+  <title>Keyboard, Mouse & Gamepad Tester — test every key, button & stick online</title>
+  <meta name="description"
+    content="A free, private, offline-capable tool to test every key on your keyboard, your mouse buttons & scroll wheel, and your gamepad — right in your browser. No install, no tracking." />
+  <meta name="keywords"
+    content="keyboard tester, mouse tester, gamepad tester, key test, online keyboard test, check keyboard, ghosting test, controller test" />
+  <meta name="author" content="Md. Shahriar Karim Shawon (@shawon9324)" />
+  <link rel="canonical" href="https://keyboard-mouse-tester-web-app.vercel.app/" />
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Keyboard, Mouse & Gamepad Tester" />
+  <meta property="og:description"
+    content="Test every key, mouse button & gamepad in your browser. Free, private, works offline." />
+  <meta property="og:image" content="https://keyboard-mouse-tester-web-app.vercel.app/img/screenshot.png" />
+  <meta property="og:url" content="https://keyboard-mouse-tester-web-app.vercel.app/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Icons & PWA -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" href="img/icon.png" />
+  <link rel="apple-touch-icon" href="img/icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Zero external runtime dependencies — plain, deferred scripts. -->
+  <script src="js/keymaps.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+
+<body>
+  <!-- Lightweight splash, removed by JS once ready -->
+  <div id="splash" aria-hidden="true">
+    <div class="splash-mark"></div>
+    <p>Keyboard, Mouse &amp; Gamepad Tester</p>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="https://github.com/shawon9324/keyboard-mouse-tester-webApp" target="_blank"
+      rel="noopener" aria-label="Project on GitHub">
+      <img class="brand-logo" src="favicon.svg" alt="" width="34" height="34" />
+      <span class="brand-name">Keyboard, Mouse <em>&amp;</em> Gamepad Tester</span>
+      <span class="brand-ver">v2.0</span>
+    </a>
+
+    <nav class="tabs" role="tablist" aria-label="Testers">
+      <button class="tab is-active" role="tab" data-tab="keyboard" aria-selected="true">
+        <span class="tab-ico">⌨</span><span class="tab-txt">Keyboard</span>
+      </button>
+      <button class="tab" role="tab" data-tab="mouse" aria-selected="false">
+        <span class="tab-ico">🖱</span><span class="tab-txt">Mouse</span>
+      </button>
+      <button class="tab" role="tab" data-tab="gamepad" aria-selected="false">
+        <span class="tab-ico">🎮</span><span class="tab-txt">Gamepad</span>
+      </button>
+    </nav>
+
+    <div class="toolbar">
+      <button class="icon-btn is-on" id="toggle-sound" title="Toggle key sound" aria-pressed="true">
+        <span class="ib-ico">🔊</span>
+      </button>
+      <button class="icon-btn is-on" id="toggle-haptics" title="Toggle vibration (mobile)" aria-pressed="true">
+        <span class="ib-ico">📳</span>
+      </button>
+      <button class="text-btn" id="reset-stats" title="Reset all stats">Reset</button>
+      <button class="text-btn accent" id="about-btn">Thanks&nbsp;💜</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Live stats -->
+    <section class="stats" aria-live="polite" aria-label="Statistics">
+      <div class="stat">
+        <span class="stat-label">Last input</span>
+        <span class="stat-value" id="stat-last">—</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Total presses</span>
+        <span class="stat-value" id="stat-total">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Unique keys</span>
+        <span class="stat-value" id="stat-unique">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Most pressed</span>
+        <span class="stat-value" id="stat-most">—</span>
+      </div>
+      <div class="stat stat-coverage">
+        <span class="stat-label">Keyboard coverage</span>
+        <span class="stat-value" id="stat-coverage">0%</span>
+        <span class="coverage-bar"><span class="coverage-fill" id="coverage-fill"></span></span>
+      </div>
+    </section>
+
+    <!-- KEYBOARD -->
+    <section class="panel is-active" id="panel-keyboard" role="tabpanel">
+      <div class="readout" id="readout">
+        <span class="readout-key" id="readout-key">Press any key</span>
+        <span class="readout-code" id="readout-code">your physical keyboard, or tap keys below</span>
+      </div>
+
+      <div class="kb-scroll">
+        <div class="keyboard" id="keyboard">
+          <div class="kb-main" id="kb-main"></div>
+          <div class="kb-extras">
+            <div class="kb-nav">
+              <div class="kb-nav-rows" id="kb-nav-rows"></div>
+              <div class="kb-arrows" id="kb-arrows"></div>
+            </div>
+            <div class="kb-numpad" id="kb-numpad"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="hint">
+        Tip: tap keys on screen, or press your physical keyboard. Pressed keys glow;
+        once tested they stay marked so you can spot dead keys. Some keys
+        (Win/Meta, PrtSc, some F-keys) may be intercepted by your OS or browser.
+      </p>
+    </section>
+
+    <!-- MOUSE -->
+    <section class="panel" id="panel-mouse" role="tabpanel">
+      <div class="mouse-wrap">
+        <div class="mouse" id="mouse" oncontextmenu="return false">
+          <div class="mouse-btn m-left" data-button="0"><span>L</span></div>
+          <div class="mouse-btn m-right" data-button="2"><span>R</span></div>
+          <div class="mouse-wheel" data-button="1" aria-label="Middle / scroll">
+            <span class="wheel-up" data-wheel="up">▲</span>
+            <span class="wheel-grip"></span>
+            <span class="wheel-down" data-wheel="down">▼</span>
+          </div>
+          <div class="mouse-side m-back" data-button="3" title="Back / Button 4">4</div>
+          <div class="mouse-side m-fwd" data-button="4" title="Forward / Button 5">5</div>
+          <div class="mouse-tail"></div>
+        </div>
+
+        <div class="mouse-info">
+          <div class="mi-row"><span>Last button</span><b id="mouse-last">—</b></div>
+          <div class="mi-row"><span>Position</span><b id="mouse-pos">0, 0</b></div>
+          <div class="mi-row"><span>Movement (dx, dy)</span><b id="mouse-delta">0, 0</b></div>
+          <div class="mi-row"><span>Scroll</span><b id="mouse-scroll">—</b></div>
+          <div class="mi-row"><span>Double click</span><b id="mouse-dbl">—</b></div>
+          <p class="mouse-area-hint" id="mouse-area-hint">Move, click and scroll inside this card to test.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMEPAD -->
+    <section class="panel" id="panel-gamepad" role="tabpanel">
+      <div class="gp-status" id="gp-status">
+        <span class="gp-dot"></span>
+        <span id="gp-status-text">No controller detected — connect one and press any button.</span>
+      </div>
+      <div class="gp-stage" id="gp-stage"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="dedication">
+      This v2.0 rebuild is dedicated to everyone who starred, forked and loved this little tool. 💜
+      <button class="link-like" id="footer-thanks">See the Hall of Thanks →</button>
+    </p>
+    <p class="footer-meta">
+      Built with ❤ by
+      <a href="https://github.com/shawon9324" target="_blank" rel="noopener">@shawon9324</a>
+      · MIT Licensed · No tracking, no ads, works offline
+      · <a href="https://github.com/shawon9324/keyboard-mouse-tester-webApp" target="_blank" rel="noopener">Star on GitHub ⭐</a>
+    </p>
+  </footer>
+
+  <!-- Hall of Thanks -->
+  <dialog id="about" class="about">
+    <form method="dialog" class="about-close-form">
+      <button class="about-close" aria-label="Close">✕</button>
+    </form>
+    <h2>💜 Hall of Thanks</h2>
+    <p>
+      This project started as a tiny weekend experiment and somehow found friends all over the world.
+      Every star and fork meant a lot. The v2.0 rebuild — modern UI, mouse &amp; gamepad testers,
+      stats, offline support — is for all of you.
+    </p>
+
+    <h3>⭐ Stargazers</h3>
+    <ul class="people" id="stargazers"></ul>
+
+    <h3>🍴 Forkers</h3>
+    <ul class="people" id="forkers"></ul>
+
+    <p class="about-foot">
+      If your name should be here and isn't, it's only because the list was captured at build time —
+      <a href="https://github.com/shawon9324/keyboard-mouse-tester-webApp/stargazers" target="_blank" rel="noopener">open an issue or PR</a>
+      and you're in. Thank you, truly. — Shawon
+    </p>
+  </dialog>
+<a href="/test/av/" style="position:fixed;right:16px;bottom:16px;z-index:99;background:#1d7a45;color:#fff;padding:10px 16px;border-radius:24px;text-decoration:none;font-size:14px">摄像头 / 麦克风 / 扬声器测试 →</a></body>
+
+</html>

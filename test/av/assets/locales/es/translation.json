@@ -1,0 +1,51 @@
+{
+
+    "subtitle": "Simplificando la palabra \"Diagnóstico\"",
+
+    "tests-heading": "Pruebas",
+
+    "sidebar-button-less": "Menos Pruebas",
+
+    "sidebar-button-more": "Más Pruebas",
+
+    "main-test-link": "Accesorios",
+
+    "geo-link": "Ubicación",
+
+    "network-link": "Red",
+
+    "ua-link": "Dispositivo",
+
+    "portfolio-link": "Desarollador",
+
+    "contact-heading": "Contáctanos",
+
+    "geo-title": "Información de Ubicación",
+
+    "network-title": "Información de Red",
+
+    "network-disclaimer": "* Los resultados son un estimado solamente. Para una prueba más exacta, el equipo Computester recomienda: ",
+
+    "ua-title": "Información de Dispositivo ",
+
+    "mic-title": "Microfono",
+
+    "mic-button": "Activa Micrófono",
+
+    "record-length": "Duración de grabación (en segundos): ",
+
+    "webcam-title": "Cámara Web",
+
+    "webcam-button": "Activa Cámara Web",
+
+    "left-channel": "Bocina Izquierda",
+
+    "audio-button": "Reproducir",
+
+    "right-channel": "Bocina Derecha",
+
+    "keyboard-title": "Prueba de Teclado",
+
+    "check-reminder": "No olvides revisar entrada de audifono y las teclas restantes."
+
+  }
